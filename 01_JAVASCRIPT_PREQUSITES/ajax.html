@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax</title>
+</head>
+
+<body>
+    <h1>Working With Ajax</h1>
+    <button onclick="loadText()">Load Text</button>
+    <div id="content"></div>
+
+    <script>
+        // // Creating Xmlhttp request object
+        // let xhttp = new XMLHttpRequest();
+        // let url = "some valid url";
+        // xhttp.load = function () {
+        //     if (this.status == 200 && this.readyState == 4) {
+        //         document.getElementById("content").innerHTML = this.responseText;
+        //     }
+        // };
+        // xhttp.open("GET", url, true);
+        // xhttp.send();
+        function loadText(){
+            const xhr= new XMLHttpRequest();
+            xhr.open("GET", "data.txt", true);
+
+            xhr.onload = function(){
+                if(xhr.status === 200){
+                    document.getElementById("content").innerText = xhr.responseText;
+                }
+            }
+            xhr.send();
+        }
+    </script>
+</body>
+
+</html>

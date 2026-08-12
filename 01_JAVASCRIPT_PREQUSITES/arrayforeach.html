@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Each</title>
+</head>
+<body>
+    <h1> Working with forEach</h1>
+
+    <script>
+        let arr = ["grapefruit", 4, "hello", 5.6, true];
+
+        function printStuff(element, index){
+            console.log("Printing Stuff", element, "on array position: ", index);
+
+
+        };
+        // arr.forEach(printStuff);
+
+        // combining it with an arrow function
+
+        const fruits = ["apple", "banana", "orange", "grape"];
+
+        // fruits.forEach((f, index, bc) =>
+        //     console.log(index, f, bc)
+        // )
+
+
+        const students=[
+        {Name: "Alex", Active: true, Age: 20 },
+        {Name: "Victor", Active: false, Age: 19 },
+        {Name: "Amili", Active: true, Age: 22 },
+        {Name: "Bob", Active: true, Age: 25 }
+        ];
+
+        students.forEach(s => s.Active= false);
+
+        console.log(students)
+    </script>
+</body>
+</html>

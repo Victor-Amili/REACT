@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallBack Function</title>
+    <script>
+        function doSomething(callback) {
+            callback();
+        }
+        function sayHi() {
+            console.log("Say Hi")
+        };
+        doSomething(sayHi);
+
+
+
+        function judge(grade) {
+            switch (true) {
+                case grade == "A":
+                    console.log("You got an", grade, ": amazing!");
+                    break;
+                case grade == "B":
+                    console.log("You got a", grade, ": well done!");
+                    break;
+                case grade == "C":
+                    console.log("You got a", grade, ": alright.");
+                    break;
+                case grade == "D":
+                    console.log("You got a", grade, ": hmmm...");
+                    break;
+                default:
+                    console.log("An", grade, "! What?!");
+            }
+        }
+        function getGrade(score, callback) {
+            let grade;
+            switch (true) {
+                case score >= 90:
+                    grade = "A";
+                    break;
+                case score >= 80:
+                    console.log(score);
+                    grade = "B";
+                    break;
+                case score >= 70:
+                    grade = "C";
+                    break;
+                case score >= 60:
+                    grade = "D";
+                    break;
+                default:
+                    grade = "F";
+            }
+            callback(grade);
+        }
+        getGrade(85, judge);
+
+        // SET INTERVAL 
+
+        function encourage() {
+            console.log("You're doing great, keep going!");
+        }
+        setInterval(encourage, 5000);// CALLBACK FUNCTION
+
+//      SETTIMEOUT
+        let youGotThis = function () {
+            console.log("You're doing really well, keep coding!");
+        };
+        setTimeout(youGotThis, 10000);// CALLBACK FUNCTION
+    </script>
+</head>
+
+<body>
+    <h1> Working with CallBack-Function</h1>
+</body>
+
+</html>

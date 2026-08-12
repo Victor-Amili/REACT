@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async awaits</title>
+</head>
+
+<body>
+    <h1>Working With Async and Awaits</h1>
+
+    <script>
+        // function delay(ms) {
+        //     return new Promise (resolve => setTimeout(resolve, ms)
+
+        //     );
+
+        // }
+
+
+        // async function great() {
+        //     console.log("Start");
+        //    await delay(3000);
+        //     console.log("Hello After 3 Seconds");
+        //     console.log("The codes moust go on!!!")
+        // }
+
+        // great();
+
+        function saySomething(x) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    resolve("something" + x);
+                },
+                    2000);
+            });
+        }
+        async function talk(x) {
+            const words = await saySomething(x);
+            console.log(words);
+        }
+        talk(2);
+        talk(4);
+        talk(8);
+    </script>
+</body>
+
+</html>

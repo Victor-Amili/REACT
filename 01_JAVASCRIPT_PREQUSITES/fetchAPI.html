@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API</title>
+    <style>
+        .country {
+            max-width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .country__img {
+            width: 100%;
+            border-radius: 6px;
+        }
+
+        .country__row {
+            margin: 0.3rem 0;
+        }
+
+        .country__data {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Reading Information from a Fetch API endpoint</h1>
+    <div class="countries"></div>
+
+    <script>
+        const countriesContainer = document.querySelector(".countries");
+
+        const getCountryData = function (country) {
+            fetch(`https://restcountries.com/v3.1/name/${country}`)
+                .then(res => res.json())
+                .then(data => renderCountry(data[0]))
+                .catch(err => console.error(err));
+        };
+
+        const renderCountry = function (country) {
+            const flag = country.flags.png;
+            const name = country.name.common;
+            const religion = country.region;
+            const population = country.population.toLocaleString();
+            const language = Object.values(country.languages)[0];
+            const currency = Object.values(country.currencies)[0].name;
+
+            const html = `
+                <article class="country">
+                    <img class="country__img" src="${flag}" alt="Flag of ${name}" />
+                    <div class="country__data">
+                        <h3 class="country__name">${name}</h3>
+                        <h4 class="country__religion">${religion}</h4>
+                        <p class="country__row"><span>👭</span> ${population}</p>
+                        <p class="country__row"><span>🗣️</span> ${language}</p>
+                        <p class="country__row"><span>💰</span> ${currency}</p>
+                    </div>
+                </article>
+            `;
+
+            countriesContainer.insertAdjacentHTML("beforeend", html);
+        };
+
+        getCountryData("russia");
+    </script>
+</body>
+
+</html>

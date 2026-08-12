@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>promise</title>
+    <script>
+        // let promise = new Promise(function (resolve, reject) {
+        //     // do something that might take a while
+        //     // let's just set x instead for this example  
+        //     let x = 20;
+        //     if (x > 10) {
+        //         resolve(x); // on success
+        //     } else {
+        //         reject("Too low");  // on error
+        //     }
+        // });
+        // promise.then(
+        //     function (value) {
+        //         console.log("Success:", value);
+        //     },
+        //     function (error) {
+        //         console.log("Error:", error);
+        //     }
+        // );
+
+        function checkAge(age) {
+            return new Promise((resolve, reject)=>{
+                if (age >= 18) {
+                    resolve("You Can Enter!!")
+                }
+                else{
+                    reject("Get The Fuck Out")
+                }
+            });
+        }
+        checkAge(11)
+        .then(msg => console.log(msg))
+        .catch(err => console.log(err));
+        
+    </script>
+</head>
+
+<body>
+    <h1>Working with Promises</h1>
+
+
+</body>
+
+</html>
